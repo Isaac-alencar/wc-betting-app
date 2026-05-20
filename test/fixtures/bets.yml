@@ -1,0 +1,14 @@
+joao_exact:
+  user: joao
+  match: brazil_vs_argentina
+  home_goals: 2
+  away_goals: 1
+  amount: "10.00"
+  points: 5
+
+joao_upcoming:
+  user: joao
+  match: upcoming_match
+  home_goals: 1
+  away_goals: 0
+  amount: "5.00"

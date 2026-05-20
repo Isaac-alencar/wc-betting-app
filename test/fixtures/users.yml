@@ -1,0 +1,17 @@
+admin:
+  name: Admin
+  email: admin@example.com
+  admin: true
+  active: true
+
+joao:
+  name: João Silva
+  email: joao@example.com
+  admin: false
+  active: true
+
+inactive:
+  name: Inativo User
+  email: inactive@example.com
+  admin: false
+  active: false

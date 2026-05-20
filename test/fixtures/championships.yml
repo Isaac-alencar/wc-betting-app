@@ -1,0 +1,5 @@
+world_cup_2026:
+  name: Copa do Mundo
+  season: "2026"
+  status: in_progress
+  api_id: "WC"

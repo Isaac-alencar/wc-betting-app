@@ -1,0 +1,25 @@
+brazil_vs_argentina:
+  round: group_stage_1
+  home_team: Brasil
+  away_team: Argentina
+  starts_at: "2026-06-15 18:00:00"
+  home_goals: 2
+  away_goals: 1
+  status: finished
+  api_id: "fixture-001"
+
+upcoming_match:
+  round: group_stage_1
+  home_team: França
+  away_team: Espanha
+  starts_at: "2026-12-31 18:00:00"
+  status: scheduled
+  api_id: "fixture-002"
+
+cancelled_match:
+  round: group_stage_1
+  home_team: Portugal
+  away_team: Alemanha
+  starts_at: "2026-06-14 15:00:00"
+  status: cancelled
+  api_id: "fixture-003"
