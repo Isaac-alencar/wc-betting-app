@@ -1,46 +1,47 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="betting">
   <head>
     <title>Bolão da Copa</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5/daisyui.css">
     <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-gray-50 text-gray-900">
-    <nav class="bg-green-700 text-white px-6 py-3 flex items-center justify-between">
-      <a href="<%= root_path %>" class="font-bold text-lg">⚽ Bolão da Copa</a>
-      <div class="flex gap-4 text-sm">
+  <body class="min-h-screen bg-base-100 text-base-content">
+    <div class="navbar bg-base-200 border-b border-base-300 px-4 sticky top-0 z-50">
+      <div class="navbar-start">
+        <a href="<%= root_path %>" class="text-lg font-bold text-primary tracking-tight">⚽ Bolão da Copa</a>
+      </div>
+      <div class="navbar-end gap-1">
         <% if logged_in? %>
-          <%= link_to "Palpites", bets_path, class: "hover:underline" %>
-          <%= link_to "Classificação", rankings_path, class: "hover:underline" %>
+          <%= link_to "Palpites", bets_path, class: "btn btn-ghost btn-sm" %>
+          <%= link_to "Classificação", rankings_path, class: "btn btn-ghost btn-sm" %>
           <% if current_user.admin? %>
-            <%= link_to "Admin", admin_root_path, class: "hover:underline" %>
+            <%= link_to "Admin", admin_root_path, class: "btn btn-ghost btn-sm" %>
           <% end %>
-          <%= button_to "Sair", logout_path, method: :delete,
-              class: "hover:underline bg-transparent border-0 cursor-pointer text-white" %>
+          <%= button_to "Sair", logout_path, method: :delete, class: "btn btn-ghost btn-sm" %>
         <% else %>
-          <%= link_to "Entrar", login_path, class: "hover:underline" %>
+          <%= link_to "Entrar", login_path, class: "btn btn-primary btn-sm" %>
         <% end %>
       </div>
-    </nav>
+    </div>
 
     <% if notice.present? %>
-      <div class="bg-green-100 border border-green-400 text-green-800 px-4 py-3 mx-6 mt-4 rounded" role="alert">
-        <%= notice %>
+      <div class="alert alert-success mt-4 mx-4">
+        <span><%= notice %></span>
       </div>
     <% end %>
-
     <% if alert.present? %>
-      <div class="bg-red-100 border border-red-400 text-red-800 px-4 py-3 mx-6 mt-4 rounded" role="alert">
-        <%= alert %>
+      <div class="alert alert-error mt-4 mx-4">
+        <span><%= alert %></span>
       </div>
     <% end %>
 
-    <main class="max-w-5xl mx-auto px-6 py-8">
+    <main class="max-w-5xl mx-auto px-4 py-8">
       <%= yield %>
     </main>
   </body>

@@ -1,39 +1,52 @@
-<h1 class="text-2xl font-bold mb-4"><%= t("rankings.index.title") %></h1>
+<h1 class="text-2xl font-bold mb-6"><%= t("rankings.index.title") %></h1>
 
 <% if @rounds.any? %>
-  <div class="flex gap-2 mb-6 border-b pb-3">
+  <div class="flex flex-wrap gap-2 mb-6">
     <%= link_to t("rankings.index.overall"), rankings_path,
-        class: "px-3 py-1 rounded #{@round_number.blank? ? 'bg-green-700 text-white' : 'text-green-700 hover:bg-green-50'}" %>
+        class: "btn btn-sm #{@round_number.blank? ? 'btn-primary' : 'btn-ghost'}" %>
     <% @rounds.each do |round| %>
       <%= link_to "Rodada #{round.number}", rankings_path(round: round.number),
-          class: "px-3 py-1 rounded #{@round_number == round.number ? 'bg-green-700 text-white' : 'text-green-700 hover:bg-green-50'}" %>
+          class: "btn btn-sm #{@round_number == round.number ? 'btn-primary' : 'btn-ghost'}" %>
     <% end %>
   </div>
 <% end %>
 
 <% if @ranking.empty? %>
-  <p class="text-gray-500">Nenhuma pontuação registrada ainda.</p>
+  <div class="text-center py-16 text-base-content/40">
+    <div class="text-4xl mb-3">🏆</div>
+    <p>Nenhuma pontuação registrada ainda.</p>
+  </div>
 <% else %>
-  <table class="w-full bg-white rounded-lg shadow overflow-hidden">
-    <thead class="bg-green-700 text-white text-sm">
-      <tr>
-        <th class="px-4 py-3 text-left"><%= t("rankings.index.position") %></th>
-        <th class="px-4 py-3 text-left"><%= t("rankings.index.name") %></th>
-        <th class="px-4 py-3 text-right"><%= t("rankings.index.points") %></th>
-        <th class="px-4 py-3 text-right"><%= t("rankings.index.exact") %></th>
-        <th class="px-4 py-3 text-right"><%= t("rankings.index.win_rate") %></th>
-      </tr>
-    </thead>
-    <tbody class="divide-y divide-gray-100">
-      <% @ranking.each do |row| %>
-        <tr class="<%= row[:user] == current_user ? 'bg-green-50 font-semibold' : '' %>">
-          <td class="px-4 py-3"><%= row[:position] %>º</td>
-          <td class="px-4 py-3"><%= row[:user]&.name %></td>
-          <td class="px-4 py-3 text-right"><%= row[:total_points] %></td>
-          <td class="px-4 py-3 text-right"><%= row[:exact_count] %></td>
-          <td class="px-4 py-3 text-right"><%= row[:win_rate] %>%</td>
+  <div class="overflow-x-auto rounded-xl border border-base-300">
+    <table class="table table-zebra">
+      <thead class="bg-base-300 text-base-content/70 text-xs uppercase tracking-wider">
+        <tr>
+          <th><%= t("rankings.index.position") %></th>
+          <th><%= t("rankings.index.name") %></th>
+          <th class="text-right"><%= t("rankings.index.points") %></th>
+          <th class="text-right hidden sm:table-cell"><%= t("rankings.index.exact") %></th>
+          <th class="text-right hidden sm:table-cell"><%= t("rankings.index.win_rate") %></th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% @ranking.each do |row| %>
+          <tr class="<%= row[:user] == current_user ? 'text-primary font-bold' : '' %>">
+            <td>
+              <% if row[:position] <= 3 %>
+                <span class="<%= %w[text-yellow-400 text-gray-400 text-orange-400][row[:position]-1] %>">
+                  <%= %w[🥇 🥈 🥉][row[:position]-1] %>
+                </span>
+              <% else %>
+                <%= row[:position] %>º
+              <% end %>
+            </td>
+            <td><%= row[:user]&.name %></td>
+            <td class="text-right font-bold"><%= row[:total_points] %></td>
+            <td class="text-right hidden sm:table-cell"><%= row[:exact_count] %></td>
+            <td class="text-right hidden sm:table-cell"><%= row[:win_rate] %>%</td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 <% end %>

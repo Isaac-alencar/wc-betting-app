@@ -1,43 +1,64 @@
-<div class="bg-white rounded-lg shadow p-4">
-  <div class="flex items-center justify-between mb-3">
-    <span class="font-medium"><%= match.home_team %> × <%= match.away_team %></span>
-    <span class="text-sm text-gray-500"><%= l(match.starts_at, format: :short) %></span>
+<% if match.started? %>
+  <div class="card bg-base-200 border border-base-300 opacity-75">
+    <div class="card-body p-4">
+      <div class="flex items-center justify-between gap-3">
+        <span class="font-semibold text-sm flex-1 text-right"><%= match.home_team %></span>
+        <div class="flex items-center gap-2 px-3">
+          <span class="w-8 text-center font-bold text-lg"><%= bet&.home_goals || "–" %></span>
+          <span class="text-base-content/30 font-bold">×</span>
+          <span class="w-8 text-center font-bold text-lg"><%= bet&.away_goals || "–" %></span>
+        </div>
+        <span class="font-semibold text-sm flex-1"><%= match.away_team %></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="badge badge-ghost badge-sm"><%= l(match.starts_at, format: :short) %></span>
+          <% if bet&.points %>
+            <span class="badge badge-primary badge-sm font-bold"><%= bet.points %> pts</span>
+          <% elsif bet %>
+            <span class="badge badge-ghost badge-sm">–</span>
+          <% end %>
+          <span class="badge badge-warning badge-sm"><%= t("bets.index.locked") %></span>
+        </div>
+      </div>
+    </div>
   </div>
+<% else %>
+  <%= form_with url: bets_path, data: { turbo_frame: "bet_form_#{match.id}" } do |f| %>
+    <%= f.hidden_field :match_id, value: match.id, name: "bet[match_id]" %>
+    <div class="card bg-base-200 border border-base-300 hover:border-primary/60 transition-colors">
+      <div class="card-body p-4 gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-semibold text-sm flex-1 text-right"><%= match.home_team %></span>
+          <div class="flex items-center gap-2">
+            <%= f.number_field :home_goals, value: bet&.home_goals, min: 0,
+                name: "bet[home_goals]",
+                class: "input input-bordered w-14 text-center text-lg font-bold bg-base-300 p-0",
+                placeholder: "0", required: true %>
+            <span class="text-base-content/30 font-bold text-xl">×</span>
+            <%= f.number_field :away_goals, value: bet&.away_goals, min: 0,
+                name: "bet[away_goals]",
+                class: "input input-bordered w-14 text-center text-lg font-bold bg-base-300 p-0",
+                placeholder: "0", required: true %>
+          </div>
+          <span class="font-semibold text-sm flex-1"><%= match.away_team %></span>
+        </div>
 
-  <% if match.started? %>
-    <div class="text-sm text-gray-500 italic"><%= t("bets.index.locked") %></div>
-    <% if bet %>
-      <div class="mt-1 text-sm">
-        Palpite: <%= bet.home_goals %> × <%= bet.away_goals %>
-        <% if bet.points %>
-          — <span class="font-semibold text-green-700"><%= bet.points %> pts</span>
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-base-content/40"><%= l(match.starts_at, format: :short) %></span>
+          <div class="flex items-center gap-1 ml-auto">
+            <span class="text-xs text-base-content/40">R$</span>
+            <%= f.number_field :amount, value: bet&.amount, min: 0.01, step: 0.01,
+                name: "bet[amount]",
+                class: "input input-bordered input-sm w-24 bg-base-300 text-right",
+                placeholder: "0,00", required: true %>
+            <%= f.submit bet ? "Atualizar" : "Apostar",
+                class: "btn btn-primary btn-sm" %>
+          </div>
+        </div>
+
+        <% if bet&.errors&.any? %>
+          <p class="text-error text-xs"><%= bet.errors.full_messages.first %></p>
         <% end %>
       </div>
-    <% end %>
-  <% else %>
-    <%= form_with url: bets_path, data: { turbo_frame: "bet_form_#{match.id}" } do |f| %>
-      <%= f.hidden_field :match_id, value: match.id, name: "bet[match_id]" %>
-      <div class="flex items-center gap-3">
-        <%= f.number_field :home_goals, value: bet&.home_goals, min: 0,
-            name: "bet[home_goals]",
-            class: "w-16 border border-gray-300 rounded px-2 py-1 text-center",
-            placeholder: "0", required: true %>
-        <span class="text-gray-400">×</span>
-        <%= f.number_field :away_goals, value: bet&.away_goals, min: 0,
-            name: "bet[away_goals]",
-            class: "w-16 border border-gray-300 rounded px-2 py-1 text-center",
-            placeholder: "0", required: true %>
-        <span class="text-gray-500 text-sm">R$</span>
-        <%= f.number_field :amount, value: bet&.amount, min: 0.01, step: 0.01,
-            name: "bet[amount]",
-            class: "w-24 border border-gray-300 rounded px-2 py-1",
-            placeholder: "0,00", required: true %>
-        <%= f.submit "Salvar",
-            class: "bg-green-700 text-white px-3 py-1 rounded hover:bg-green-800 cursor-pointer text-sm" %>
-      </div>
-      <% if bet&.errors&.any? %>
-        <div class="text-red-600 text-sm mt-1"><%= bet.errors.full_messages.first %></div>
-      <% end %>
-    <% end %>
+    </div>
   <% end %>
-</div>
+<% end %>

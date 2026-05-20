@@ -1,41 +1,45 @@
 <div class="space-y-6">
-  <h1 class="text-2xl font-bold"><%= t("home.index.welcome") %></h1>
-
-  <% if @payment %>
-    <div class="<%= @payment.paid? ? 'bg-green-50 border-green-400 text-green-800' : 'bg-yellow-50 border-yellow-400 text-yellow-800' %> border rounded px-4 py-3">
-      <%= @payment.paid? ? t("home.index.payment_confirmed") : t("home.index.payment_pending") %>
+  <div class="stats stats-horizontal bg-base-200 border border-base-300 shadow w-full rounded-xl">
+    <div class="stat">
+      <div class="stat-title"><%= t("home.index.your_position") %></div>
+      <div class="stat-value text-primary"><%= @ranking_position || "—" %>º</div>
     </div>
-  <% end %>
-
-  <div class="grid grid-cols-2 gap-4">
-    <div class="bg-white rounded-lg shadow p-6 text-center">
-      <div class="text-3xl font-bold text-green-700"><%= @ranking_position || "—" %>º</div>
-      <div class="text-sm text-gray-500 mt-1"><%= t("home.index.your_position") %></div>
-    </div>
-    <div class="bg-white rounded-lg shadow p-6 text-center">
-      <div class="text-3xl font-bold text-green-700"><%= @user_points %></div>
-      <div class="text-sm text-gray-500 mt-1"><%= t("home.index.your_points") %></div>
+    <div class="stat">
+      <div class="stat-title"><%= t("home.index.your_points") %></div>
+      <div class="stat-value text-primary"><%= @user_points %></div>
     </div>
   </div>
 
+  <% if @payment %>
+    <% if @payment.paid? %>
+      <div class="alert alert-success">
+        <span><%= t("home.index.payment_confirmed") %></span>
+      </div>
+    <% else %>
+      <div class="alert alert-warning">
+        <span><%= t("home.index.payment_pending") %></span>
+      </div>
+    <% end %>
+  <% end %>
+
   <% if @upcoming_matches.any? %>
     <div>
-      <h2 class="text-lg font-semibold mb-3"><%= t("home.index.upcoming_matches") %></h2>
-      <div class="bg-white rounded-lg shadow divide-y divide-gray-100">
-        <% @upcoming_matches.each do |match| %>
-          <div class="px-4 py-3 flex items-center justify-between">
-            <span class="font-medium"><%= match.home_team %> × <%= match.away_team %></span>
-            <span class="text-sm text-gray-500"><%= match.starts_at.strftime("%d/%m %H:%M") %></span>
-          </div>
-        <% end %>
+      <h2 class="text-sm font-semibold text-base-content/50 uppercase tracking-wider mb-3">Próximas partidas</h2>
+      <div class="card bg-base-200 border border-base-300">
+        <div class="divide-y divide-base-300">
+          <% @upcoming_matches.each do |match| %>
+            <div class="px-4 py-3 flex items-center justify-between">
+              <span class="font-medium text-sm"><%= match.home_team %> <span class="text-base-content/40 mx-1">×</span> <%= match.away_team %></span>
+              <span class="badge badge-ghost badge-sm"><%= l(match.starts_at, format: :short) %></span>
+            </div>
+          <% end %>
+        </div>
       </div>
     </div>
   <% end %>
 
-  <div class="flex gap-4">
-    <%= link_to t("bets.index.title"), bets_path,
-        class: "bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800" %>
-    <%= link_to t("rankings.index.title"), rankings_path,
-        class: "border border-green-700 text-green-700 px-4 py-2 rounded hover:bg-green-50" %>
+  <div class="flex gap-3">
+    <%= link_to t("bets.index.title"), bets_path, class: "btn btn-primary" %>
+    <%= link_to t("rankings.index.title"), rankings_path, class: "btn btn-outline" %>
   </div>
 </div>
