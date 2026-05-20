@@ -31,22 +31,20 @@ module Admin
     private
 
     def set_championship
-      @championship = Championship.where(status: "in_progress").first ||
-                      Championship.order(:created_at).last
+      @championship = Championship.current
     end
 
     def build_rows
       return [] unless @championship
 
       payments_map = Payment.where(championship: @championship).index_by(&:user_id)
+      amounts_map = Bet.joins(match: { round: :championship })
+                       .where(championships: { id: @championship.id })
+                       .group(:user_id)
+                       .sum(:amount)
 
       User.active.order(:name).map do |user|
-        amount_owed = user.bets
-          .joins(match: { round: :championship })
-          .where(championships: { id: @championship.id })
-          .sum(:amount)
-
-        { user: user, payment: payments_map[user.id], amount_owed: amount_owed }
+        { user: user, payment: payments_map[user.id], amount_owed: amounts_map[user.id].to_d }
       end
     end
   end

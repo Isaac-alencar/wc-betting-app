@@ -9,6 +9,8 @@ class Championship < ApplicationRecord
   STATUSES = %w[not_started in_progress finished].freeze
   validates :status, inclusion: { in: STATUSES }
 
+  scope :current, -> { where(status: "in_progress").first || order(:created_at).last }
+
   def sync!
     Championship::Syncer.new(self).call
   end

@@ -7,6 +7,7 @@ module Admin
     test "GET /admin/pot shows total pot" do
       get admin_pot_path
       assert_response :success
+      assert_match users(:joao).name, response.body
     end
 
     test "GET /admin/pot/report returns CSV" do

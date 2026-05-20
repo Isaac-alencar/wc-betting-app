@@ -11,4 +11,7 @@ class User < ApplicationRecord
   normalizes :email, with: -> { _1.strip.downcase }
 
   scope :active, -> { where(active: true) }
+
+  def activate!   = update!(active: true)
+  def deactivate! = update!(active: false)
 end

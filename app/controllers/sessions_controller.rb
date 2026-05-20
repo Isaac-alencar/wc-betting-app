@@ -11,6 +11,11 @@ class SessionsController < ApplicationController
 
     if user.active?
       link = user.magic_links.create!(expires_at: 15.minutes.from_now)
+
+      if Rails.env.development?
+        return redirect_to auth_verify_path(token: link.token)
+      end
+
       UserMailer.magic_link(user, link).deliver_later
     end
 

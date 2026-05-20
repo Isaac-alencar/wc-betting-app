@@ -22,7 +22,7 @@ module Admin
     end
 
     def update
-      @user.update!(active: params.dig(:user, :active) == "true")
+      params.dig(:user, :active) == "true" ? @user.activate! : @user.deactivate!
       notice = @user.active? ? I18n.t("admin.users.activated") : I18n.t("admin.users.deactivated")
       redirect_to admin_users_path, notice: notice
     end
