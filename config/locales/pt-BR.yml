@@ -70,6 +70,8 @@ pt-BR:
       index:
         title: "Partidas"
         result_override: "Corrigir Resultado"
+      edit:
+        save: "Salvar Resultado"
       updated: "Resultado atualizado."
     users:
       index:
