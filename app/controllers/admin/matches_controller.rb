@@ -11,16 +11,23 @@ module Admin
 
     def update
       @match.record_result!(
-        home: params[:match][:home_goals].to_i,
-        away: params[:match][:away_goals].to_i
+        home: match_params[:home_goals].to_i,
+        away: match_params[:away_goals].to_i
       )
       redirect_to admin_matches_path, notice: I18n.t("admin.matches.updated")
+    rescue ActiveRecord::RecordInvalid
+      flash.now[:alert] = I18n.t("admin.matches.invalid_result")
+      render :edit, status: :unprocessable_entity
     end
 
     private
 
     def set_match
       @match = Match.find(params[:id])
+    end
+
+    def match_params
+      params.require(:match).permit(:home_goals, :away_goals)
     end
   end
 end

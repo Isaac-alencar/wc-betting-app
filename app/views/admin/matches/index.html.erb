@@ -5,7 +5,7 @@
     <h2 class="text-lg font-semibold mb-3 text-gray-700">Rodada <%= round.number %></h2>
     <table class="w-full bg-white rounded-lg shadow overflow-hidden mb-4">
       <tbody class="divide-y divide-gray-100">
-        <% round.matches.order(:starts_at).each do |match| %>
+        <% round.matches.sort_by(&:starts_at).each do |match| %>
           <tr>
             <td class="px-4 py-3">
               <%= match.home_team %> × <%= match.away_team %>

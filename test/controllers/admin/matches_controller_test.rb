@@ -7,6 +7,7 @@ module Admin
     test "GET /admin/matches renders list" do
       get admin_matches_path
       assert_response :success
+      assert_match matches(:brazil_vs_argentina).home_team, response.body
     end
 
     test "PATCH /admin/matches/:id records result and enqueues scoring" do

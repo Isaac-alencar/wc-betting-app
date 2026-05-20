@@ -73,6 +73,7 @@ pt-BR:
       edit:
         save: "Salvar Resultado"
       updated: "Resultado atualizado."
+      invalid_result: "Placar inválido."
     users:
       index:
         title: "Participantes"
