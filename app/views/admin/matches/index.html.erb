@@ -11,7 +11,7 @@
               <%= match.home_team %> × <%= match.away_team %>
             </td>
             <td class="px-4 py-3 text-sm text-gray-500">
-              <%= match.starts_at.strftime("%d/%m %H:%M") %>
+              <%= l(match.starts_at, format: :short) %>
             </td>
             <td class="px-4 py-3">
               <% if match.finished? %>
