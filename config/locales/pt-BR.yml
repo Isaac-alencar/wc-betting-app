@@ -1,0 +1,106 @@
+pt-BR:
+  activerecord:
+    errors:
+      messages:
+        blank: "não pode ficar em branco"
+        taken: "já está em uso"
+        invalid: "é inválido"
+        not_a_number: "não é um número"
+        greater_than_or_equal_to: "deve ser maior ou igual a %{count}"
+        not_an_integer: "deve ser um número inteiro"
+        match_started: "a partida já começou"
+  errors:
+    messages:
+      blank: "não pode ficar em branco"
+  sessions:
+    new:
+      title: "Entrar no Bolão"
+      name_label: "Seu nome"
+      email_label: "Email"
+      submit: "Enviar link de acesso"
+      sent: "Se esse email estiver cadastrado, você receberá um link em breve."
+    destroyed: "Você saiu com sucesso."
+  auth:
+    invalid_token: "Link inválido ou expirado. Solicite um novo."
+    inactive_account: "Conta inativa. Entre em contato com o administrador."
+  bets:
+    index:
+      title: "Meus Palpites"
+      no_upcoming: "Nenhuma partida disponível para palpite."
+      locked: "Partida iniciada"
+    saved: "Palpite salvo com sucesso!"
+    error: "Não foi possível salvar o palpite."
+    history:
+      title: "Histórico de Palpites"
+      no_history: "Você ainda não fez nenhum palpite."
+  rankings:
+    index:
+      title: "Classificação"
+      overall: "Geral"
+      by_round: "Por Rodada"
+      position: "Pos."
+      name: "Nome"
+      points: "Pts"
+      exact: "Exatos"
+      win_rate: "Aproveitamento"
+  home:
+    index:
+      welcome: "Bem-vindo ao Bolão da Copa!"
+      payment_confirmed: "Pagamento confirmado ✓"
+      payment_pending: "Aguardando confirmação de pagamento"
+      your_position: "Sua posição"
+      your_points: "Seus pontos"
+  admin:
+    championships:
+      index:
+        title: "Campeonatos"
+        new: "Novo Campeonato"
+        sync: "Sincronizar"
+        last_sync: "Última sincronização"
+        never_synced: "Nunca sincronizado"
+        sync_error: "Erro na última sincronização"
+      created: "Campeonato criado com sucesso."
+      updated: "Campeonato atualizado com sucesso."
+      synced: "Sincronização iniciada."
+      sync_failed: "Erro ao sincronizar. Tente novamente."
+    matches:
+      index:
+        title: "Partidas"
+        result_override: "Corrigir Resultado"
+      updated: "Resultado atualizado."
+    users:
+      index:
+        title: "Participantes"
+        new: "Novo Participante"
+        active: "Ativo"
+        inactive: "Inativo"
+      created: "Participante criado. Link de acesso enviado por email."
+      activated: "Usuário ativado."
+      deactivated: "Usuário desativado."
+    pot:
+      show:
+        title: "Bolsa e Pagamentos"
+        total_pot: "Total na bolsa"
+        export_csv: "Exportar CSV"
+        name: "Nome"
+        total_wagered: "Total apostado"
+        status: "Status"
+        paid: "Pago"
+        unpaid: "Pendente"
+        confirm: "Confirmar pagamento"
+    payments:
+      confirmed: "Pagamento confirmado."
+  match:
+    status:
+      scheduled: "Agendada"
+      finished: "Encerrada"
+      cancelled: "Cancelada"
+      postponed: "Adiada"
+  bet:
+    points:
+      exact: "Placar exato"
+      result: "Resultado"
+      partial: "Parcial"
+      wrong: "Erro"
+      cancelled: "Cancelada"
+      pending: "Aguardando"
