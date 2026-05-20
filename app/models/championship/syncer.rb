@@ -39,7 +39,7 @@ class Championship
     end
 
     def import(matches)
-      matches.each do |m|
+      matches.select { |m| m["matchday"] }.each do |m|
         round = find_or_create_round(m["matchday"])
         find_or_update_match(round, m)
       end
