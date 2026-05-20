@@ -1,0 +1,66 @@
+require "net/http"
+require "json"
+
+class Championship
+  class Syncer
+    API_BASE = "https://api.football-data.org/v4"
+
+    STATUS_MAP = {
+      "SCHEDULED" => "scheduled",
+      "TIMED"     => "scheduled",
+      "IN_PLAY"   => "scheduled",
+      "PAUSED"    => "scheduled",
+      "FINISHED"  => "finished",
+      "CANCELLED" => "cancelled",
+      "POSTPONED" => "postponed"
+    }.freeze
+
+    def initialize(championship)
+      @championship = championship
+    end
+
+    def call
+      data = fetch_matches
+      import(data["matches"] || [])
+      @championship.update!(last_synced_at: Time.current, sync_error: nil)
+    end
+
+    private
+
+    def fetch_matches
+      uri = URI("#{API_BASE}/competitions/#{@championship.api_id}/matches")
+      req = Net::HTTP::Get.new(uri)
+      req["X-Auth-Token"] = Rails.application.credentials.football_data_api_key
+
+      response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) { |http| http.request(req) }
+      raise "API error #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+
+      JSON.parse(response.body)
+    end
+
+    def import(matches)
+      matches.each do |m|
+        round = find_or_create_round(m["matchday"])
+        find_or_update_match(round, m)
+      end
+    end
+
+    def find_or_create_round(matchday)
+      @championship.rounds.find_or_create_by!(number: matchday)
+    end
+
+    def find_or_update_match(round, m)
+      match = Match.find_or_initialize_by(api_id: m["id"].to_s)
+      match.assign_attributes(
+        round:      round,
+        home_team:  m.dig("homeTeam", "shortName") || m.dig("homeTeam", "name") || "TBD",
+        away_team:  m.dig("awayTeam", "shortName") || m.dig("awayTeam", "name") || "TBD",
+        starts_at:  Time.parse(m["utcDate"]),
+        status:     STATUS_MAP.fetch(m["status"], "scheduled"),
+        home_goals: m.dig("score", "fullTime", "home"),
+        away_goals: m.dig("score", "fullTime", "away")
+      )
+      match.save! if match.changed?
+    end
+  end
+end
