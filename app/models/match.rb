@@ -8,7 +8,7 @@ class Match < ApplicationRecord
   STATUSES = %w[scheduled finished cancelled postponed].freeze
   validates :status, inclusion: { in: STATUSES }
 
-  scope :upcoming, -> { where(status: "scheduled").where("starts_at > ?", Time.current).order(:starts_at) }
+  scope :upcoming, -> { where(status: "scheduled").where("matches.starts_at > ?", Time.current).order("matches.starts_at") }
   scope :finished,  -> { where(status: "finished") }
 
   def started?

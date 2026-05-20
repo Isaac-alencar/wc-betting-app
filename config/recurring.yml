@@ -14,6 +14,10 @@ production:
     command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
     schedule: every hour at minute 12
 
-  sync_active_championships:
+  sync_matches_morning:
     command: "Championship.where(status: 'in_progress').each { |c| MatchSyncJob.perform_later(c.id) }"
     schedule: every day at 6am
+
+  sync_matches_evening:
+    command: "Championship.where(status: 'in_progress').each { |c| MatchSyncJob.perform_later(c.id) }"
+    schedule: every day at 11pm

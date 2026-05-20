@@ -65,7 +65,13 @@ class Championship
         home_goals: m.dig("score", "fullTime", "home"),
         away_goals: m.dig("score", "fullTime", "away")
       )
-      match.save! if match.new_record? || match.changed?
+
+      if match.new_record? || match.changed?
+        unless match.save
+          Rails.logger.warn "Championship::Syncer skipping api_id=#{m['id']}: #{match.errors.full_messages.join(', ')}"
+          return
+        end
+      end
 
       ScoreCalculationJob.perform_later(match.id) if match.finished? && !was_finished
     end

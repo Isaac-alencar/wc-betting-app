@@ -18,6 +18,20 @@
     </div>
   </div>
 
+  <% if @upcoming_matches.any? %>
+    <div>
+      <h2 class="text-lg font-semibold mb-3"><%= t("home.index.upcoming_matches") %></h2>
+      <div class="bg-white rounded-lg shadow divide-y divide-gray-100">
+        <% @upcoming_matches.each do |match| %>
+          <div class="px-4 py-3 flex items-center justify-between">
+            <span class="font-medium"><%= match.home_team %> × <%= match.away_team %></span>
+            <span class="text-sm text-gray-500"><%= match.starts_at.strftime("%d/%m %H:%M") %></span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
   <div class="flex gap-4">
     <%= link_to t("bets.index.title"), bets_path,
         class: "bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800" %>

@@ -6,6 +6,7 @@ class HomeController < ApplicationController
     @payment = current_user.payments.find_by(championship: @championship) if @championship
     @ranking_position = ranking_position
     @user_points = current_user.bets.where.not(points: nil).sum(:points)
+    @upcoming_matches = @championship&.matches&.upcoming&.limit(3) || []
   end
 
   private

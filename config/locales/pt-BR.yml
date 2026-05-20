@@ -53,6 +53,7 @@ pt-BR:
       payment_pending: "Aguardando confirmação de pagamento"
       your_position: "Sua posição"
       your_points: "Seus pontos"
+      upcoming_matches: "Próximas partidas"
   admin:
     championships:
       index:
