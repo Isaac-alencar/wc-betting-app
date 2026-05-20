@@ -11,8 +11,4 @@ class User < ApplicationRecord
   normalizes :email, with: -> { _1.strip.downcase }
 
   scope :active, -> { where(active: true) }
-
-  def request_magic_link!
-    magic_links.create!(expires_at: 15.minutes.from_now)
-  end
 end
