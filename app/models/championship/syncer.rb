@@ -23,6 +23,9 @@ class Championship
       data = fetch_matches
       import(data["matches"] || [])
       @championship.update!(last_synced_at: Time.current, sync_error: nil)
+    rescue => e
+      @championship.update_columns(sync_error: e.message)
+      raise
     end
 
     private
@@ -30,10 +33,10 @@ class Championship
     def fetch_matches
       uri = URI("#{API_BASE}/competitions/#{@championship.api_id}/matches")
       req = Net::HTTP::Get.new(uri)
-      req["X-Auth-Token"] = Rails.application.credentials.football_data_api_key
+      req["X-Auth-Token"] = Rails.application.credentials.football_data_api_key!
 
       response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) { |http| http.request(req) }
-      raise "API error #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+      raise "API error #{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
 
       JSON.parse(response.body)
     end
@@ -51,6 +54,8 @@ class Championship
 
     def find_or_update_match(round, m)
       match = Match.find_or_initialize_by(api_id: m["id"].to_s)
+      was_finished = match.persisted? && match.finished?
+
       match.assign_attributes(
         round:      round,
         home_team:  m.dig("homeTeam", "shortName") || m.dig("homeTeam", "name") || "TBD",
@@ -60,7 +65,9 @@ class Championship
         home_goals: m.dig("score", "fullTime", "home"),
         away_goals: m.dig("score", "fullTime", "away")
       )
-      match.save! if match.changed?
+      match.save! if match.new_record? || match.changed?
+
+      ScoreCalculationJob.perform_later(match.id) if match.finished? && !was_finished
     end
   end
 end

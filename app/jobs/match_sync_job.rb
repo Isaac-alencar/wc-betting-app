@@ -1,10 +1,13 @@
 class MatchSyncJob < ApplicationJob
   queue_as :default
 
-  def perform(championship_id)
-    championship = Championship.find(championship_id)
-    championship.sync!
-  rescue => e
-    championship&.update(sync_error: e.message)
+  retry_on StandardError, wait: :polynomially_longer, attempts: 3
+
+  def perform(championship_id = nil)
+    if championship_id
+      Championship.find(championship_id).sync!
+    else
+      Championship.where.not(api_id: nil).each(&:sync!)
+    end
   end
 end
