@@ -14,7 +14,7 @@ A private "Bolão Brasileiro" web app for friends and family to predict World Cu
 1. Admin syncs the championship from football-data.org
 2. Participants self-register via magic link and place per-match bets (score + wager amount)
 3. Bets lock at kickoff; results flow in via scheduled API sync
-4. Points are calculated automatically; ranking and pot report update in real time
+4. Points are calculated automatically after each sync; ranking and pot report reflect the latest calculation on next page load
 
 ---
 
@@ -46,8 +46,8 @@ A private "Bolão Brasileiro" web app for friends and family to predict World Cu
 No Devise. Plain Rails with `has_secure_token` on `MagicLink`.
 
 **Self-registration + login flow (single `/login` form):**
-1. User submits name (if new) + email.
-2. If email is new → `User` is created; if it exists → existing record is used.
+1. User submits name + email. Name field is always shown; ignored for existing accounts.
+2. If email is new → `User` is created with the submitted name; if it exists → existing record is used (name unchanged).
 3. A `MagicLink` is created: random token, expires in 15 minutes.
 4. Email sent with `/auth/verify?token=abc123`.
 5. Clicking the link sets `session[:user_id]` and marks `magic_link.used_at = now`.
@@ -108,7 +108,7 @@ Per `GAME-RULES.yml`:
 **Sort order:** `points DESC → exact_score_count DESC → first_bet_created_at ASC`
 
 **Displayed columns:**
-- Name, total points, exact scores count, win rate (`points_earned / max_possible_points`)
+- Name, total points, exact scores count, win rate (`points_earned / (5 × bets_placed)` — matches with no bet are excluded from the denominator)
 
 **Views:**
 - `/ranking` — overall ranking across all rounds.
@@ -121,10 +121,10 @@ Per `GAME-RULES.yml`:
 | Route | Feature |
 |---|---|
 | `/login` | Self-register or request magic link |
+| `/` | Dashboard: upcoming matches summary, current ranking position, payment status banner ("Pagamento confirmado ✓" or "Aguardando confirmação") |
 | `/bets` | Place/edit bets per match, grouped by round. Score + wager amount inputs. Locks at `match.starts_at`. |
 | `/ranking` | Overall and per-round leaderboard |
 | `/bets/history` | Past bets with real result, points earned, and breakdown label |
-| Dashboard banner | Read-only payment status ("Pagamento confirmado ✓" or "Aguardando confirmação") |
 
 ---
 
