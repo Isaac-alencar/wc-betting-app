@@ -13,13 +13,14 @@ Rails.application.routes.draw do
   resources :rankings, only: [:index]
 
   namespace :admin do
+    root to: "championships#index"
     resources :championships do
       member { post :sync }
     end
     resources :matches, only: [:index, :edit, :update]
     resources :users, only: [:index, :new, :create, :update]
     resource  :pot, only: [:show] do
-      collection { get :report }
+      member { get :report }
     end
     resources :payments, only: [:update]
   end
