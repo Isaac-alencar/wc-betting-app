@@ -10,7 +10,7 @@ joao_exact:
 
 joao_upcoming:
   user_id: 2
-  match_id: 2
+  match_id: 4
   home_goals: 1
   away_goals: 0
   amount: "5.00"

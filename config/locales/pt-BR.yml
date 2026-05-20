@@ -1,4 +1,7 @@
 pt-BR:
+  time:
+    formats:
+      short: "%d/%m %H:%M"
   activerecord:
     errors:
       messages:

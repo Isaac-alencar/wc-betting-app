@@ -1,0 +1,43 @@
+<div class="bg-white rounded-lg shadow p-4">
+  <div class="flex items-center justify-between mb-3">
+    <span class="font-medium"><%= match.home_team %> × <%= match.away_team %></span>
+    <span class="text-sm text-gray-500"><%= l(match.starts_at, format: :short) %></span>
+  </div>
+
+  <% if match.started? %>
+    <div class="text-sm text-gray-500 italic"><%= t("bets.index.locked") %></div>
+    <% if bet %>
+      <div class="mt-1 text-sm">
+        Palpite: <%= bet.home_goals %> × <%= bet.away_goals %>
+        <% if bet.points %>
+          — <span class="font-semibold text-green-700"><%= bet.points %> pts</span>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <%= form_with url: bets_path, data: { turbo_frame: "bet_form_#{match.id}" } do |f| %>
+      <%= f.hidden_field :match_id, value: match.id, name: "bet[match_id]" %>
+      <div class="flex items-center gap-3">
+        <%= f.number_field :home_goals, value: bet&.home_goals, min: 0,
+            name: "bet[home_goals]",
+            class: "w-16 border border-gray-300 rounded px-2 py-1 text-center",
+            placeholder: "0", required: true %>
+        <span class="text-gray-400">×</span>
+        <%= f.number_field :away_goals, value: bet&.away_goals, min: 0,
+            name: "bet[away_goals]",
+            class: "w-16 border border-gray-300 rounded px-2 py-1 text-center",
+            placeholder: "0", required: true %>
+        <span class="text-gray-500 text-sm">R$</span>
+        <%= f.number_field :amount, value: bet&.amount, min: 0.01, step: 0.01,
+            name: "bet[amount]",
+            class: "w-24 border border-gray-300 rounded px-2 py-1",
+            placeholder: "0,00", required: true %>
+        <%= f.submit "Salvar",
+            class: "bg-green-700 text-white px-3 py-1 rounded hover:bg-green-800 cursor-pointer text-sm" %>
+      </div>
+      <% if bet&.errors&.any? %>
+        <div class="text-red-600 text-sm mt-1"><%= bet.errors.full_messages.first %></div>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

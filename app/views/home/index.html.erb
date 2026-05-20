@@ -1,0 +1,27 @@
+<div class="space-y-6">
+  <h1 class="text-2xl font-bold"><%= t("home.index.welcome") %></h1>
+
+  <% if @payment %>
+    <div class="<%= @payment.paid? ? 'bg-green-50 border-green-400 text-green-800' : 'bg-yellow-50 border-yellow-400 text-yellow-800' %> border rounded px-4 py-3">
+      <%= @payment.paid? ? t("home.index.payment_confirmed") : t("home.index.payment_pending") %>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div class="bg-white rounded-lg shadow p-6 text-center">
+      <div class="text-3xl font-bold text-green-700"><%= @ranking_position || "—" %>º</div>
+      <div class="text-sm text-gray-500 mt-1"><%= t("home.index.your_position") %></div>
+    </div>
+    <div class="bg-white rounded-lg shadow p-6 text-center">
+      <div class="text-3xl font-bold text-green-700"><%= @user_points %></div>
+      <div class="text-sm text-gray-500 mt-1"><%= t("home.index.your_points") %></div>
+    </div>
+  </div>
+
+  <div class="flex gap-4">
+    <%= link_to t("bets.index.title"), bets_path,
+        class: "bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800" %>
+    <%= link_to t("rankings.index.title"), rankings_path,
+        class: "border border-green-700 text-green-700 px-4 py-2 rounded hover:bg-green-50" %>
+  </div>
+</div>

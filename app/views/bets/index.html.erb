@@ -1,0 +1,9 @@
+<h1 class="text-2xl font-bold mb-6"><%= t("bets.index.title") %></h1>
+
+<% if @rounds.empty? %>
+  <p class="text-gray-500"><%= t("bets.index.no_upcoming") %></p>
+<% else %>
+  <% @rounds.each do |round| %>
+    <%= render "round", round: round, user_bets: @user_bets %>
+  <% end %>
+<% end %>
