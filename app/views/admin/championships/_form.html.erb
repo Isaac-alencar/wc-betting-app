@@ -1,0 +1,25 @@
+<%= form_with model: [:admin, championship], class: "space-y-4 max-w-lg" do |f| %>
+  <% if championship.errors.any? %>
+    <div class="text-red-600 text-sm"><%= championship.errors.full_messages.first %></div>
+  <% end %>
+
+  <div>
+    <label class="block text-sm font-medium mb-1">Nome</label>
+    <%= f.text_field :name, class: "w-full border border-gray-300 rounded px-3 py-2", required: true %>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Temporada</label>
+    <%= f.text_field :season, class: "w-full border border-gray-300 rounded px-3 py-2", required: true %>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">API ID (ex: WC)</label>
+    <%= f.text_field :api_id, class: "w-full border border-gray-300 rounded px-3 py-2" %>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Status</label>
+    <%= f.select :status, Championship::STATUSES,
+        {}, class: "w-full border border-gray-300 rounded px-3 py-2" %>
+  </div>
+
+  <%= f.submit "Salvar", class: "bg-green-700 text-white px-6 py-2 rounded hover:bg-green-800 cursor-pointer" %>
+<% end %>

@@ -1,0 +1,42 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold"><%= t("admin.championships.index.title") %></h1>
+  <%= link_to t("admin.championships.index.new"), new_admin_championship_path,
+      class: "bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800" %>
+</div>
+
+<% if @championships.any? && (error = @championships.first.sync_error) %>
+  <div class="bg-red-50 border border-red-300 text-red-800 px-4 py-3 rounded mb-4">
+    <%= t("admin.championships.index.sync_error") %>: <%= error %>
+  </div>
+<% end %>
+
+<table class="w-full bg-white rounded-lg shadow overflow-hidden">
+  <thead class="bg-gray-100 text-sm font-semibold">
+    <tr>
+      <th class="px-4 py-3 text-left">Nome</th>
+      <th class="px-4 py-3 text-left">Temporada</th>
+      <th class="px-4 py-3 text-left">Status</th>
+      <th class="px-4 py-3 text-left"><%= t("admin.championships.index.last_sync") %></th>
+      <th class="px-4 py-3"></th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-gray-100">
+    <% @championships.each do |champ| %>
+      <tr>
+        <td class="px-4 py-3"><%= champ.name %></td>
+        <td class="px-4 py-3"><%= champ.season %></td>
+        <td class="px-4 py-3"><%= champ.status %></td>
+        <td class="px-4 py-3 text-sm text-gray-500">
+          <%= champ.last_synced_at ? l(champ.last_synced_at, format: :short) : t("admin.championships.index.never_synced") %>
+        </td>
+        <td class="px-4 py-3 flex gap-2 justify-end">
+          <%= link_to "Editar", edit_admin_championship_path(champ),
+              class: "text-sm text-blue-600 hover:underline" %>
+          <%= button_to t("admin.championships.index.sync"), sync_admin_championship_path(champ),
+              method: :post,
+              class: "text-sm bg-green-700 text-white px-3 py-1 rounded hover:bg-green-800" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
