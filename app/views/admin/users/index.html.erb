@@ -1,0 +1,40 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold"><%= t("admin.users.index.title") %></h1>
+  <%= link_to t("admin.users.index.new"), new_admin_user_path,
+      class: "bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800" %>
+</div>
+
+<table class="w-full bg-white rounded-lg shadow overflow-hidden">
+  <thead class="bg-gray-100 text-sm font-semibold">
+    <tr>
+      <th class="px-4 py-3 text-left"><%= t("admin.users.index.name") %></th>
+      <th class="px-4 py-3 text-left"><%= t("admin.users.index.email") %></th>
+      <th class="px-4 py-3 text-right"><%= t("admin.users.index.bets") %></th>
+      <th class="px-4 py-3 text-right"><%= t("admin.users.index.points") %></th>
+      <th class="px-4 py-3 text-center"><%= t("admin.users.index.status") %></th>
+      <th class="px-4 py-3"></th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-gray-100">
+    <% @users.each do |user| %>
+      <tr>
+        <td class="px-4 py-3"><%= user.name %></td>
+        <td class="px-4 py-3 text-sm text-gray-500"><%= user.email %></td>
+        <td class="px-4 py-3 text-right"><%= user.bets.size %></td>
+        <td class="px-4 py-3 text-right"><%= user.bets.sum { |b| b.points.to_i } %></td>
+        <td class="px-4 py-3 text-center">
+          <span class="text-xs font-medium px-2 py-1 rounded <%= user.active? ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-500' %>">
+            <%= user.active? ? t("admin.users.index.active") : t("admin.users.index.inactive") %>
+          </span>
+        </td>
+        <td class="px-4 py-3 text-right">
+          <%= button_to user.active? ? t("admin.users.index.deactivate") : t("admin.users.index.activate"),
+              admin_user_path(user),
+              method: :patch,
+              params: { user: { active: !user.active? } },
+              class: "text-sm text-blue-600 hover:underline bg-transparent border-0 cursor-pointer" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,44 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold"><%= t("admin.pot.show.title") %></h1>
+  <%= link_to t("admin.pot.show.export_csv"), report_admin_pot_path,
+      class: "border border-green-700 text-green-700 px-4 py-2 rounded hover:bg-green-50" %>
+</div>
+
+<div class="bg-green-700 text-white rounded-lg p-6 mb-6 text-center">
+  <div class="text-4xl font-bold">R$ <%= number_with_precision(@total_pot, precision: 2, delimiter: ".", separator: ",") %></div>
+  <div class="text-sm mt-1 opacity-80"><%= t("admin.pot.show.total_pot") %></div>
+</div>
+
+<table class="w-full bg-white rounded-lg shadow overflow-hidden">
+  <thead class="bg-gray-100 text-sm font-semibold">
+    <tr>
+      <th class="px-4 py-3 text-left"><%= t("admin.pot.show.name") %></th>
+      <th class="px-4 py-3 text-right"><%= t("admin.pot.show.total_wagered") %></th>
+      <th class="px-4 py-3 text-center"><%= t("admin.pot.show.status") %></th>
+      <th class="px-4 py-3"></th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-gray-100">
+    <% @rows.each do |row| %>
+      <%= turbo_frame_tag "payment_#{row[:user].id}" do %>
+        <tr>
+          <td class="px-4 py-3"><%= row[:user].name %></td>
+          <td class="px-4 py-3 text-right">R$ <%= number_with_precision(row[:amount_owed], precision: 2, separator: ",") %></td>
+          <td class="px-4 py-3 text-center">
+            <span class="text-xs font-medium px-2 py-1 rounded <%= row[:payment]&.paid? ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
+              <%= row[:payment]&.paid? ? t("admin.pot.show.paid") : t("admin.pot.show.unpaid") %>
+            </span>
+          </td>
+          <td class="px-4 py-3 text-right">
+            <% unless row[:payment]&.paid? %>
+              <%= button_to t("admin.pot.show.confirm"), admin_payment_path(row[:user].id),
+                  method: :patch,
+                  class: "text-sm bg-green-700 text-white px-3 py-1 rounded hover:bg-green-800",
+                  data: { turbo_frame: "payment_#{row[:user].id}" } %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    <% end %>
+  </tbody>
+</table>
