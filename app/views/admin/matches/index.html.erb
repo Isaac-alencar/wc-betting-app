@@ -1,31 +1,32 @@
 <h1 class="text-2xl font-bold mb-6"><%= t("admin.matches.index.title") %></h1>
 
 <% @rounds.each do |round| %>
-  <div class="mb-6">
-    <h2 class="text-lg font-semibold mb-3 text-gray-700">Rodada <%= round.number %></h2>
-    <table class="w-full bg-white rounded-lg shadow overflow-hidden mb-4">
-      <tbody class="divide-y divide-gray-100">
-        <% round.matches.sort_by(&:starts_at).each do |match| %>
-          <tr>
-            <td class="px-4 py-3">
-              <%= match.home_team %> × <%= match.away_team %>
-            </td>
-            <td class="px-4 py-3 text-sm text-gray-500">
-              <%= l(match.starts_at, format: :short) %>
-            </td>
-            <td class="px-4 py-3">
-              <% if match.finished? %>
-                <span class="text-green-700 font-medium"><%= match.home_goals %> × <%= match.away_goals %></span>
-              <% end %>
-              <span class="text-xs text-gray-400 ml-2"><%= t("match.status.#{match.status}") %></span>
-            </td>
-            <td class="px-4 py-3 text-right">
-              <%= link_to t("admin.matches.index.result_override"), edit_admin_match_path(match),
-                  class: "text-sm text-blue-600 hover:underline" %>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+  <div class="mb-8">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="badge badge-primary badge-outline">Rodada <%= round.number %></span>
+      <div class="flex-1 border-t border-base-300"></div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-base-300">
+      <table class="table table-sm">
+        <tbody>
+          <% round.matches.sort_by(&:starts_at).each do |match| %>
+            <tr>
+              <td class="font-medium"><%= match.home_team %> <span class="text-base-content/30">×</span> <%= match.away_team %></td>
+              <td class="text-sm text-base-content/50"><%= l(match.starts_at, format: :short) %></td>
+              <td>
+                <% if match.finished? %>
+                  <span class="badge badge-success badge-sm font-bold"><%= match.home_goals %> × <%= match.away_goals %></span>
+                <% end %>
+                <span class="badge badge-ghost badge-sm ml-1"><%= t("match.status.#{match.status}") %></span>
+              </td>
+              <td class="text-right">
+                <%= link_to t("admin.matches.index.result_override"), edit_admin_match_path(match),
+                    class: "btn btn-ghost btn-xs" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
   </div>
 <% end %>

@@ -1,13 +1,25 @@
-<h1 class="text-2xl font-bold mb-4"><%= t("admin.matches.index.result_override") %></h1>
-<p class="text-gray-600 mb-6"><%= @match.home_team %> × <%= @match.away_team %></p>
+<div class="max-w-sm">
+  <h1 class="text-2xl font-bold mb-1"><%= t("admin.matches.index.result_override") %></h1>
+  <p class="text-base-content/50 mb-6 text-sm"><%= @match.home_team %> × <%= @match.away_team %></p>
 
-<%= form_with model: [:admin, @match], method: :patch, class: "space-y-4 max-w-xs" do |f| %>
-  <div class="flex items-center gap-4">
-    <%= f.number_field :home_goals, min: 0, placeholder: "0",
-        class: "w-20 border border-gray-300 rounded px-3 py-2 text-center", required: true %>
-    <span class="text-gray-400 text-xl">×</span>
-    <%= f.number_field :away_goals, min: 0, placeholder: "0",
-        class: "w-20 border border-gray-300 rounded px-3 py-2 text-center", required: true %>
+  <div class="card bg-base-200 border border-base-300">
+    <div class="card-body">
+      <%= form_with model: [:admin, @match], method: :patch do |f| %>
+        <div class="flex items-center gap-4 justify-center mb-6">
+          <div class="text-center">
+            <div class="text-xs text-base-content/50 mb-2"><%= @match.home_team %></div>
+            <%= f.number_field :home_goals, min: 0, placeholder: "0",
+                class: "input input-bordered w-20 text-center text-2xl font-bold bg-base-300", required: true %>
+          </div>
+          <span class="text-2xl text-base-content/30 mt-4">×</span>
+          <div class="text-center">
+            <div class="text-xs text-base-content/50 mb-2"><%= @match.away_team %></div>
+            <%= f.number_field :away_goals, min: 0, placeholder: "0",
+                class: "input input-bordered w-20 text-center text-2xl font-bold bg-base-300", required: true %>
+          </div>
+        </div>
+        <%= f.submit t("admin.matches.edit.save"), class: "btn btn-primary w-full" %>
+      <% end %>
+    </div>
   </div>
-  <%= f.submit t("admin.matches.edit.save"), class: "bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 cursor-pointer" %>
-<% end %>
+</div>
